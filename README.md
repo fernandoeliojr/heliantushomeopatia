@@ -37,7 +37,7 @@ Página única (single-page), responsiva e sem dependências de build — um ún
 - Ícones das terapias em SVG inline (símbolos reutilizáveis)
 - Acessibilidade: foco visível, navegação por teclado, `prefers-reduced-motion`, atributos ARIA e textos alternativos
 - Responsivo do desktop ao celular (testado em iPhone 14)
-- Envio por e-mail via função serverless da Vercel (`api/agendar.js`, runtime Edge) usando o **FormSubmit AJAX** (sem chave no código; exige uma ativação única na caixa `lufejuvi@yahoo.com.br`)
+- Envio por e-mail via função serverless da Vercel (`api/agendar.js`, runtime Edge) usando o **Web3Forms** — a chave fica apenas como variável de ambiente `WEB3FORMS_KEY` no painel da Vercel (nunca no código)
 
 ---
 
@@ -47,7 +47,7 @@ Página única (single-page), responsiva e sem dependências de build — um ún
 heliantushomeopatia/
 ├── index.html          # página completa (CSS + JS embutidos)
 ├── api/
-│   └── agendar.js      # função Vercel: envia a solicitação por e-mail (FormSubmit)
+│   └── agendar.js      # função Vercel: envia a solicitação por e-mail (Web3Forms)
 ├── assets/             # imagens usadas pelo site
 │   ├── banner.jpg                  # fundo do herói e da frase-assinatura
 │   ├── fotobanner.jpg              # foto principal do herói

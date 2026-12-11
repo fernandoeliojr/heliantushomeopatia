@@ -1,7 +1,7 @@
 export const config = { runtime: 'edge' };
 
 const TO = 'lufejuvi@yahoo.com.br';
-const SUBMIT_URL = 'https://formsubmit.co/ajax/lufejuvi@yahoo.com.br';
+const SUBMIT_URL = 'https://api.web3forms.com/submit';
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -44,10 +44,16 @@ export default async function handler(req) {
   try {
     const r = await fetch(SUBMIT_URL, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      signal: AbortSignal.timeout(20000),
+      headers: {
+        'content-type': 'application/json', accept: 'application/json',
+        'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
+        referer: 'https://heliantushomeopatia.vercel.app/',
+      },
       body: JSON.stringify({
+        access_key: process.env.WEB3FORMS_KEY || '',
+        subject, from_name: 'Heliantus Terapias — Site',
         nome, telefone, tipo, data: dataPref, terapia, mensagem: mensagem || '(sem observações)',
-        _subject: subject, _template: 'table',
       }),
     });
     const detail = await r.text().catch(() => '');
@@ -56,8 +62,7 @@ export default async function handler(req) {
     const succeeded = payload.success === true || payload.success === 'true';
     if (!r.ok || !succeeded) {
       const msg = String(payload.message || detail || '');
-      const pending = /confirm|activat|verify/i.test(msg);
-      return json({ ok: false, error: pending ? 'activation_pending' : 'email_failed', detail: msg.slice(0, 300) }, 502);
+      return json({ ok: false, error: 'email_failed', detail: (msg || text).slice(0, 300) }, 502);
     }
     return json({ ok: true });
   } catch (e) {
