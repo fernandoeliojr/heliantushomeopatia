@@ -2,7 +2,7 @@
 
 Site institucional da **Dra. Lucylene Vidal**, terapeuta de Psicanálise e Medicina Integrativa (Homeopatia, Florais, Fitoterapia e Ortomolecular), com atendimento com hora marcada — presencial em Juiz de Fora/MG e online para todo o Brasil.
 
-🌐 **Site publicado:** https://fernandoeliojr.github.io/heliantushomeopatia/
+🌐 **Site publicado:** https://heliantushomeopatia.vercel.app/
 
 ---
 
@@ -81,14 +81,21 @@ Também é possível abrir o `index.html` direto pelo navegador (`file://`), man
 
 ---
 
-## Publicação (GitHub Pages)
+## Publicação (Vercel)
 
-O site é publicado automaticamente pelo **GitHub Pages** a partir da branch `main` deste repositório:
+O site é publicado na **Vercel** (produção):
 
-- **URL pública:** https://fernandoeliojr.github.io/heliantushomeopatia/
-- Cada push na `main` atualiza o site (leva cerca de 1 minuto)
+- **URL pública:** https://heliantushomeopatia.vercel.app/
+- Deploy de produção a partir desta pasta:
 
-Para publicar uma nova versão:
+```powershell
+cd C:\omnirote-claude\heliantushomeopatia-public
+vercel deploy --prod --yes
+```
+
+> O projeto ainda não está conectado ao GitHub na Vercel — por isso cada nova versão é publicada com o comando acima (leva menos de 1 minuto). Para automatizar, conecte o repositório em Vercel → Settings → Git.
+
+Para versionar junto:
 
 ```bash
 git add -A
