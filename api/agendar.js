@@ -48,10 +48,11 @@ export default async function handler(req) {
       headers: {
         'content-type': 'application/json', accept: 'application/json',
         'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
+        origin: 'https://heliantushomeopatia.vercel.app',
         referer: 'https://heliantushomeopatia.vercel.app/',
       },
       body: JSON.stringify({
-        access_key: process.env.WEB3FORMS_KEY || '',
+        access_key: String(process.env.WEB3FORMS_KEY || '').replace(/\s+/g, ''),
         subject, from_name: 'Heliantus Terapias — Site',
         nome, telefone, tipo, data: dataPref, terapia, mensagem: mensagem || '(sem observações)',
       }),
