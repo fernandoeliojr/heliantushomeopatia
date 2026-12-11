@@ -149,7 +149,7 @@ dl.defs dd span{color:var(--muted)}
 /* agendamento */
 .book-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,6vw,64px);align-items:start}
 @media(max-width:880px){.book-grid{grid-template-columns:1fr}}
-@media(max-width:760px){form{padding:20px 18px}.row2{grid-template-columns:1fr 1fr;gap:10px}input,select,textarea{padding:11px 12px;font-size:15.5px}}
+@media(max-width:760px){form{padding:20px 18px}.row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.field{min-width:0}input,select,textarea{padding:11px 12px;font-size:15.5px}input[type=date]{-webkit-appearance:none;appearance:none;min-height:44px}}
 .hora-chip{display:flex;align-items:center;gap:14px;background:var(--green);color:#fff;border-radius:16px;padding:16px 20px;margin-bottom:22px}
 .hora-chip .ic{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid var(--sun);display:grid;place-items:center;color:var(--sun)}
 .hora-chip svg{width:23px;height:23px}
