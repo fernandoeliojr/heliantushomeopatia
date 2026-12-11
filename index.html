@@ -126,11 +126,13 @@ dl.defs dd span{color:var(--muted)}
 .step .n{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold);letter-spacing:.2em;display:block;margin-bottom:10px}
 .step p{font-size:15.5px;margin:0}
 /* frase-assinatura */
-.phrase{position:relative;overflow:hidden;background:var(--green-deep);color:#F3EAD8;text-align:center;padding:clamp(48px,7vw,76px) 4vw}
-.phrase img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
-.phrase .inner{position:relative;max-width:760px;margin-inline:auto}
-.phrase p{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.35;color:#fff;margin:0}
-.phrase .heart{color:var(--sun);font-size:1.2em}
+.phrase{position:relative;overflow:hidden;background:#F7EFE0;color:var(--green-deep);text-align:left;padding:clamp(56px,8vw,96px) 4vw;display:flex;align-items:center;min-height:340px}
+.phrase img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+.phrase .inner{position:relative;margin-left:auto;max-width:560px;text-align:left}
+.phrase p{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.35;color:var(--green-deep);margin:0}
+.phrase .vida{color:var(--gold)}
+.phrase .heart{color:var(--gold);font-size:1.2em}
+@media(max-width:760px){.phrase{min-height:0}.phrase .inner{margin-inline:auto;text-align:center}}
 /* faq */
 .faq{max-width:780px}
 .faq details{background:var(--white);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 20px}
@@ -356,9 +358,9 @@ footer .fine{font-size:13px;color:#7FA06F;padding-top:22px;line-height:1.7}
 
   <!-- FRASE-ASSINATURA -->
   <div class="phrase">
-    <img class="bg" src="assets/girassol-campo.jpg" alt="" aria-hidden="true" onerror="this.remove()">
+    <img class="bg" src="assets/banner.jpg" alt="" aria-hidden="true" onerror="this.remove()">
     <div class="inner">
-      <p>“Cuidar da mente, do corpo e do espírito é o caminho para uma <span style="color:var(--sun)">vida plena</span>.” <span class="heart">♡</span></p>
+      <p>“Cuidar da mente, do corpo e do espírito é o caminho para uma <span class="vida">vida plena</span>.” <span class="heart">♡</span></p>
     </div>
   </div>
 
