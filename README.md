@@ -19,7 +19,7 @@ Página única (single-page), responsiva e sem dependências de build — um ún
 - **Como funciona** — atendimento em 3 passos: primeira conversa, plano terapêutico sob medida e acompanhamento contínuo
 - **Frase-assinatura** — imagem de girassóis com a frase do cartão
 - **Dúvidas frequentes (FAQ)** — perguntas em formato acordeão
-- **Agendamento** — formulário de solicitação (nome, WhatsApp com máscara brasileira, modalidade presencial/online, data preferida, terapia de interesse e mensagem) com validação e tela de resumo. *O formulário é apenas visual: nenhum dado é enviado automaticamente — a confirmação é combinada pelo WhatsApp.*
+- **Agendamento** — formulário de solicitação (nome, WhatsApp com máscara brasileira, modalidade presencial/online, data preferida, terapia de interesse e mensagem) com validação e tela de resumo. Após montar a solicitação, o visitante envia pelo **WhatsApp** (mensagem já preenchida, com um toque de confirmação) e/ou por **e-mail** (botão opcional que envia uma cópia para `lufejuvi@yahoo.com.br` pela função `api/agendar.js`). *Nenhuma reserva é automática: a confirmação do horário é combinada no WhatsApp.*
 - **Rodapé** — navegação, contato e Instagram ([@lucylenevidal8](https://www.instagram.com/lucylenevidal8/))
 
 ### Decisões de conteúdo
@@ -37,6 +37,7 @@ Página única (single-page), responsiva e sem dependências de build — um ún
 - Ícones das terapias em SVG inline (símbolos reutilizáveis)
 - Acessibilidade: foco visível, navegação por teclado, `prefers-reduced-motion`, atributos ARIA e textos alternativos
 - Responsivo do desktop ao celular (testado em iPhone 14)
+- Envio por e-mail via função serverless da Vercel (`api/agendar.js`, runtime Edge) chamando a API do **Resend** — a chave fica apenas como variável de ambiente `RESEND_API_KEY` no painel da Vercel (nunca no código)
 
 ---
 
@@ -45,6 +46,8 @@ Página única (single-page), responsiva e sem dependências de build — um ún
 ```
 heliantushomeopatia/
 ├── index.html          # página completa (CSS + JS embutidos)
+├── api/
+│   └── agendar.js      # função Vercel: envia a solicitação por e-mail (Resend)
 ├── assets/             # imagens usadas pelo site
 │   ├── banner.jpg                  # fundo do herói e da frase-assinatura
 │   ├── fotobanner.jpg              # foto principal do herói

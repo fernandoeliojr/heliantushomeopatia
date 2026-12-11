@@ -16,7 +16,7 @@ function json(body, status = 200) {
 export default async function handler(req) {
   if (req.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
 
-  const apiKey = process.env.RESEND_API_KEY || '';
+  const apiKey = (process.env.RESEND_API_KEY || '').trim();
   if (!apiKey) return json({ ok: false, error: 'email_not_configured' }, 503);
 
   let data;
@@ -62,7 +62,7 @@ export default async function handler(req) {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: FROM, to: [TO], reply_to: telefone, subject, text, html }),
+      body: JSON.stringify({ from: FROM, to: [TO], subject, text, html }),
     });
     if (!r.ok) {
       const detail = await r.text().catch(() => '');
