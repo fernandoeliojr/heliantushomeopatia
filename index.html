@@ -456,16 +456,17 @@ footer .fine{font-size:13px;color:#7FA06F;padding-top:22px;line-height:1.7;text-
             <p class="form-note">Ao enviar, você autoriza o contato pelo WhatsApp informado para confirmar o horário.</p>
           </form>
           <div class="success" id="successBox" role="status">
-            <p class="eyebrow">Solicitação registrada</p>
+            <p class="eyebrow">Quase lá — falta confirmar no WhatsApp</p>
             <h3>Obrigado, <span id="sNome"></span>!</h3>
-            <p>Resumo do que você enviou:</p>
+            <p>Sua solicitação está montada abaixo. Toque no botão para enviar ao WhatsApp da Dra. Lucylene — a mensagem já vai preenchida, é só confirmar.</p>
             <dl>
               <div><dt>Modalidade</dt><dd id="sTipo"></dd></div>
               <div><dt>Data preferida</dt><dd id="sData"></dd></div>
               <div><dt>Terapia</dt><dd id="sTerapia"></dd></div>
               <div><dt>WhatsApp</dt><dd id="sTel"></dd></div>
             </dl>
-            <p>Nenhum horário foi reservado ainda. Confirmaremos pelo WhatsApp <strong>(32) 99177-8883</strong>.</p>
+            <a class="btn btn-gold" id="waSend" href="https://wa.me/5532991778883" target="_blank" rel="noopener" style="width:100%">Enviar pelo WhatsApp</a>
+            <p style="margin-top:14px">Se o WhatsApp não abrir, chame direto: <strong>(32) 99177-8883</strong>.</p>
             <button class="btn btn-outline" id="editAgain" type="button">Voltar e editar</button>
           </div>
         </div>
@@ -550,6 +551,13 @@ footer .fine{font-size:13px;color:#7FA06F;padding-top:22px;line-height:1.7;text-
     document.getElementById('sData').textContent=new Date(data+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
     document.getElementById('sTerapia').textContent=terapia;
     document.getElementById('sTel').textContent=tel.value;
+    var msgTxt=document.getElementById('msg').value.trim();
+    var dataFmt=new Date(data+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+    var lines=['Olá, Dra. Lucylene! Gostaria de solicitar um agendamento pelo site.','','Nome: '+nome,'WhatsApp: '+tel.value,'Modalidade: '+tipo,'Data preferida: '+dataFmt,'Terapia de interesse: '+terapia];
+    if(msgTxt) lines.push('Mensagem: '+msgTxt);
+    lines.push('','Aguardo a confirmação do horário. Obrigado(a)!');
+    var wa=document.getElementById('waSend');
+    wa.href='https://wa.me/5532991778883?text='+encodeURIComponent(lines.join('\n'));
     form.hidden=true;box.classList.add('show');
     box.scrollIntoView({behavior:'smooth',block:'center'});
   });
