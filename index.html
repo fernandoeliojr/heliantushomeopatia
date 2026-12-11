@@ -90,13 +90,13 @@ figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero .corner{opacity:.35}}
 /* faixa terapias */
 .strip{background:var(--green-deep);padding:26px 0}
-.strip-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 0}
-.therapy{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:150px;padding:6px 18px;text-align:center}
+.strip-row{display:flex;flex-wrap:nowrap;justify-content:center;gap:0}
+.therapy{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1 1 0;min-width:0;padding:6px 10px;text-align:center}
 .therapy+.therapy{border-left:1px solid rgba(255,255,255,.16)}
 .therapy .ic{width:52px;height:52px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:#fff}
 .therapy .ic svg{width:25px;height:25px}
 .therapy span{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F3EAD8}
-@media(max-width:760px){.therapy{min-width:118px;padding:6px 10px}.therapy+.therapy{border-left:0}}
+@media(max-width:760px){.strip-row{flex-wrap:wrap}.therapy{flex:1 1 33%;padding:10px 6px}.therapy+.therapy{border-left:0}}
 /* sections */
 section.block{padding:clamp(56px,8vw,88px) 0}
 section.soft{background:var(--cream2)}
@@ -298,6 +298,8 @@ footer .fine{font-size:13px;color:#7FA06F;padding-top:22px;line-height:1.7;text-
             <div><dt>Psicanálise</dt><dd>Escuta clínica e acompanhamento de questões emocionais</dd></div>
             <div><dt>Medicina Integrativa</dt><dd>Homeopatia, Florais, Fitoterapia e Ortomolecular</dd></div>
             <div><dt>Atendimento</dt><dd>Com hora marcada · Presencial em Juiz de Fora/MG e online</dd></div>
+            <div><dt>Formação</dt><dd>Doutoranda em Psicanálise · Fitoterapeuta pela Fiocruz · Homeopata pela UFV · Terapeuta Ortomolecular</dd></div>
+            <div><dt>Atendimento</dt><dd>Particular · Online e presencial com hora marcada — sem agenda fixa</dd></div>
             <div><dt>Contato</dt><dd>WhatsApp 32 99177-8883</dd></div>
           </dl>
           <p class="signature">Dra. Lucylene Vidal</p>
@@ -401,6 +403,8 @@ footer .fine{font-size:13px;color:#7FA06F;padding-top:22px;line-height:1.7;text-
             <div><dt>WhatsApp</dt><dd>32 99177-8883</dd></div>
             <div><dt>Terapias</dt><dd>Psicanálise · Medicina Integrativa<br>Homeopatia · Florais · Fitoterapia · Ortomolecular</dd></div>
             <div><dt>Modalidade</dt><dd>Presencial e online, com hora marcada</dd></div>
+            <div><dt>Atendimento</dt><dd>Particular · Horários combinados na confirmação</dd></div>
+            <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/lucylenevidal8/" target="_blank" rel="noopener">@lucylenevidal8</a></dd></div>
           </dl>
           <img src="assets/cartao-girassol-baixo.jpg" alt="Girassol do cartão Heliantus Terapias" style="width:190px;height:190px;object-fit:cover;border-radius:50%;border:3px solid var(--sun);margin-top:26px" loading="lazy" onerror="this.remove()">
         </div>
@@ -493,6 +497,7 @@ footer .fine{font-size:13px;color:#7FA06F;padding-top:22px;line-height:1.7;text-
         <a href="#agendar">Solicitar agendamento</a>
         <a href="#agendar">WhatsApp 32 99177-8883</a>
         <a href="#agendar">Juiz de Fora/MG e online</a>
+        <a href="https://www.instagram.com/lucylenevidal8/" target="_blank" rel="noopener">Instagram @lucylenevidal8</a>
       </div>
     </div>
     <p class="fine">Heliantus Terapias · Dra. Lucylene Vidal · Atendimento com hora marcada. As terapias integrativas complementam o cuidado em saúde e não substituem o acompanhamento médico em situações de urgência ou emergência. <i>“Cuidar da mente, do corpo e do espírito é o caminho para uma vida plena.”</i></p>
