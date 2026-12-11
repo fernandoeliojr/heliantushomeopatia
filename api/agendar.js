@@ -1,11 +1,8 @@
 export const config = { runtime: 'edge' };
 
 const TO = 'lufejuvi@yahoo.com.br';
-const FROM = 'Heliantus Terapias <onboarding@resend.dev>';
+const SUBMIT_URL = 'https://formsubmit.co/ajax/lufejuvi@yahoo.com.br';
 
-function esc(s) {
-  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -15,9 +12,6 @@ function json(body, status = 200) {
 
 export default async function handler(req) {
   if (req.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
-
-  const apiKey = (process.env.RESEND_API_KEY || '').trim();
-  if (!apiKey) return json({ ok: false, error: 'email_not_configured' }, 503);
 
   let data;
   try { data = await req.json(); } catch { return json({ ok: false, error: 'invalid_json' }, 400); }
@@ -47,26 +41,23 @@ export default async function handler(req) {
     'Responda pelo WhatsApp do paciente para confirmar o horário.',
   ].join('\n');
 
-  const html = `<div style="font-family:Georgia,serif;max-width:560px;margin:0 auto;padding:24px;color:#2E1F0E">
-  <h2 style="color:#1F3D2B">Novo agendamento pelo site</h2>
-  <p><strong>Nome:</strong> ${esc(nome)}<br>
-  <strong>WhatsApp:</strong> ${esc(telefone)}<br>
-  <strong>Modalidade:</strong> ${esc(tipo)}<br>
-  <strong>Data preferida:</strong> ${esc(dataPref)}<br>
-  <strong>Terapia:</strong> ${esc(terapia)}</p>
-  ${mensagem ? `<p><strong>Mensagem:</strong> ${esc(mensagem)}</p>` : ''}
-  <p style="color:#7A6A56">Responda pelo WhatsApp do paciente para confirmar o horário.</p>
-</div>`;
-
   try {
-    const r = await fetch('https://api.resend.com/emails', {
+    const r = await fetch(SUBMIT_URL, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: FROM, to: [TO], subject, text, html }),
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({
+        nome, telefone, tipo, data: dataPref, terapia, mensagem: mensagem || '(sem observações)',
+        _subject: subject, _template: 'table',
+      }),
     });
-    if (!r.ok) {
-      const detail = await r.text().catch(() => '');
-      return json({ ok: false, error: 'resend_failed', detail: detail.slice(0, 300) }, 502);
+    const detail = await r.text().catch(() => '');
+    let payload = {};
+    try { payload = JSON.parse(detail); } catch {}
+    const succeeded = payload.success === true || payload.success === 'true';
+    if (!r.ok || !succeeded) {
+      const msg = String(payload.message || detail || '');
+      const pending = /confirm|activat|verify/i.test(msg);
+      return json({ ok: false, error: pending ? 'activation_pending' : 'email_failed', detail: msg.slice(0, 300) }, 502);
     }
     return json({ ok: true });
   } catch (e) {
