@@ -461,7 +461,7 @@ footer .credits{font-family:"Josefin Sans",sans-serif;font-size:11px;color:#7FA0
           <div class="success" id="successBox" role="status">
             <p class="eyebrow">Falta só enviar</p>
             <h3>Obrigado, <span id="sNome"></span>!</h3>
-            <p>Sua solicitação está montada abaixo. Envie pelo WhatsApp — a mensagem já vai preenchida, é só confirmar — ou toque também em “Enviar também por e-mail” para deixar uma cópia na caixa de entrada da clínica.</p>
+            <p>Sua solicitação está montada abaixo. Envie pelo WhatsApp — a mensagem já vai preenchida, é só confirmar — ou toque também em “Enviar também por e-mail” para deixar uma cópia na caixa de entrada da Dra.</p>
             <dl>
               <div><dt>Modalidade</dt><dd id="sTipo"></dd></div>
               <div><dt>Data preferida</dt><dd id="sData"></dd></div>
@@ -581,7 +581,7 @@ footer .credits{font-family:"Josefin Sans",sans-serif;font-size:11px;color:#7FA0
     fetch('/api/agendar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:d.nome,telefone:d.tel,tipo:d.tipo,data:dataFmt,terapia:d.terapia,mensagem:d.msg})})
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
       .then(function(res){
-        if(res.ok){ st.innerHTML='<strong style="color:var(--green)">E-mail enviado para a clínica lufejuvi@yahoo.com.br. Obrigado!</strong>'; btn.textContent='E-mail enviado'; }
+        if(res.ok){ st.innerHTML='<strong style="color:var(--green)">E-mail enviado para a Dra. lufejuvi@yahoo.com.br. Obrigado!</strong>'; btn.textContent='E-mail enviado'; }
         else { st.innerHTML='<strong style="color:#9B2C1D">Não foi possível enviar o e-mail agora. Use o botão do WhatsApp acima.</strong>'; btn.disabled=false; btn.textContent='Enviar também por e-mail'; }
       })
       .catch(function(){ st.innerHTML='<strong style="color:#9B2C1D">Não foi possível enviar o e-mail agora. Use o botão do WhatsApp acima.</strong>'; btn.disabled=false; btn.textContent='Enviar também por e-mail'; });
