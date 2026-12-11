@@ -452,8 +452,8 @@ footer .fine{font-size:13px;color:#7FA06F;padding-top:22px;line-height:1.7;text-
               <label for="msg">O que você gostaria de compartilhar? <span style="color:var(--muted);font-weight:400">(opcional)</span></label>
               <textarea id="msg" name="mensagem" rows="3" placeholder="Como você está, há quanto tempo e o que busca com o atendimento…"></textarea>
             </div>
-            <button class="btn btn-gold" type="submit" style="width:100%">Enviar solicitação pelo WhatsApp</button>
-            <p class="form-note">Ao enviar, você autoriza o contato pelo WhatsApp informado para confirmar o horário.</p>
+            <button class="btn btn-gold" type="submit" style="width:100%">Montar minha solicitação</button>
+            <p class="form-note">Ao continuar, você autoriza o contato pelo WhatsApp informado para confirmar o horário. Os dados também são enviados para o e-mail da clínica.</p>
           </form>
           <div class="success" id="successBox" role="status">
             <p class="eyebrow">Quase lá — falta confirmar no WhatsApp</p>
@@ -466,6 +466,8 @@ footer .fine{font-size:13px;color:#7FA06F;padding-top:22px;line-height:1.7;text-
               <div><dt>WhatsApp</dt><dd id="sTel"></dd></div>
             </dl>
             <a class="btn btn-gold" id="waSend" href="https://wa.me/5532991778883" target="_blank" rel="noopener" style="width:100%">Enviar pelo WhatsApp</a>
+            <button class="btn btn-outline" id="mailSend" type="button" style="width:100%;margin-top:10px">Enviar também por e-mail</button>
+            <p id="mailStatus" role="status" style="margin-top:12px"></p>
             <p style="margin-top:14px">Se o WhatsApp não abrir, chame direto: <strong>(32) 99177-8883</strong>.</p>
             <button class="btn btn-outline" id="editAgain" type="button">Voltar e editar</button>
           </div>
@@ -551,6 +553,7 @@ footer .fine{font-size:13px;color:#7FA06F;padding-top:22px;line-height:1.7;text-
     document.getElementById('sData').textContent=new Date(data+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
     document.getElementById('sTerapia').textContent=terapia;
     document.getElementById('sTel').textContent=tel.value;
+    window.__bookData={nome:nome,tel:tel.value,tipo:tipo,data:data,terapia:terapia,msg:document.getElementById('msg').value.trim()};
     var msgTxt=document.getElementById('msg').value.trim();
     var dataFmt=new Date(data+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
     var lines=['Olá, Dra. Lucylene! Gostaria de solicitar um agendamento pelo site.','','Nome: '+nome,'WhatsApp: '+tel.value,'Modalidade: '+tipo,'Data preferida: '+dataFmt,'Terapia de interesse: '+terapia];
@@ -565,6 +568,19 @@ footer .fine{font-size:13px;color:#7FA06F;padding-top:22px;line-height:1.7;text-
     var el=document.getElementById(id);
     el.addEventListener('input',function(){document.getElementById('f-'+id).classList.remove('invalid');});
     el.addEventListener('change',function(){document.getElementById('f-'+id).classList.remove('invalid');});
+  });
+  document.getElementById('mailSend').addEventListener('click',function(){
+    var d=window.__bookData; if(!d) return;
+    var st=document.getElementById('mailStatus'), btn=document.getElementById('mailSend');
+    btn.disabled=true; btn.textContent='Enviando e-mail...'; st.textContent='';
+    var dataFmt=new Date(d.data+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+    fetch('/api/agendar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:d.nome,telefone:d.tel,tipo:d.tipo,data:dataFmt,terapia:d.terapia,mensagem:d.msg})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){
+        if(res.ok){ st.innerHTML='<strong style="color:var(--green)">E-mail enviado para a clínica lufejuvi@yahoo.com.br. Obrigado!</strong>'; btn.textContent='E-mail enviado'; }
+        else { st.innerHTML='<strong style="color:#9B2C1D">Não foi possível enviar o e-mail agora. Use o botão do WhatsApp acima.</strong>'; btn.disabled=false; btn.textContent='Enviar também por e-mail'; }
+      })
+      .catch(function(){ st.innerHTML='<strong style="color:#9B2C1D">Não foi possível enviar o e-mail agora. Use o botão do WhatsApp acima.</strong>'; btn.disabled=false; btn.textContent='Enviar também por e-mail'; });
   });
   document.getElementById('editAgain').addEventListener('click',function(){
     box.classList.remove('show');form.hidden=false;
